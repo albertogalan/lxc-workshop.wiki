@@ -68,7 +68,7 @@ List all the available templates
 
 Create default configuration file ~.config/lxc/default.conf
 
-`
+```
 lxc.mount.entry = /data  data  none bind,create=dir 0 0
 lxc.network.type = veth
 lxc.network.link = lxcbr0
@@ -77,7 +77,8 @@ lxc.network.hwaddr = 00:16:3e:xx:xx:xx
 lxc.id_map = u 0 100000 65536
 lxc.id_map = g 0 100000 65536
 lxc.start.auto = 0
-`
+```
+
 #### UID Mappings
 u user
 g group
@@ -89,11 +90,13 @@ g group
 lxc.ephemeral
 
 #### NETWORK
-`lxc.network.type = veth
+``
+lxc.network.type = veth
 lxc.network.flags = up
 lxc.network.link = lxcbr0
 lxc.network.ipv4 = 10.3.0.24
-lxc.network.ipv4.gateway = auto`
+lxc.network.ipv4.gateway = auto
+``
 
 #### INCLUDE
 `
