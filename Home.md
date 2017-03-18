@@ -49,13 +49,13 @@ Check all the available commands
 
 #### See configuration files
 First is privilege containers , second is unprivilage containers
-`
+`````
     /etc/lxc/lxc.conf => ~/.config/lxc/lxc.conf  # new configuration
     /etc/lxc/default.conf => ~/.config/lxc/default.conf  # default configuration
     /var/lib/lxc => ~/.local/share/lxc  #where containers are located
     /var/lib/lxcsnaps => ~/.local/share/lxcsnaps
     /var/cache/lxc => ~/.cache/lxc
-`
+`````
 Container Configuration
 http://manpages.ubuntu.com/manpages/zesty/man5/lxc.container.conf.5.html
 
