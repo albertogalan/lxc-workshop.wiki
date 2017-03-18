@@ -17,7 +17,6 @@ LXC and Dockers is a set of tools manage Containers (concept) is composed by thr
 * cgroups
 * chroot
 
-
 ### Namespaces
 https://en.wikipedia.org/wiki/Linux_namespaces
 https://lwn.net/Articles/531114/
@@ -49,17 +48,15 @@ Check all the available commands
 
 #### See configuration files
 First is privilege containers , second is unprivilage containers
-`
-/etc/lxc/lxc.conf => ~/.config/lxc/lxc.conf  # new configuration
-/etc/lxc/default.conf => ~/.config/lxc/default.conf  # default configuration
-/var/lib/lxc => ~/.local/share/lxc  #where containers are located
-/var/lib/lxcsnaps => ~/.local/share/lxcsnaps
-/var/cache/lxc => ~/.cache/lxc
-`
+
+    /etc/lxc/lxc.conf ~/.config/lxc/lxc.conf new configuration
+    /etc/lxc/default.conf  ~/.config/lxc/default.conf  # default configuration
+    /var/lib/lxc  ~/.local/share/lxc  #where containers are located
+    /var/lib/lxcsnaps  ~/.local/share/lxcsnaps
+    /var/cache/lxc  ~/.cache/lxc
 
 Container Configuration
 http://manpages.ubuntu.com/manpages/zesty/man5/lxc.container.conf.5.html
-
 
 List if current installation is correctly done
 `lxc-checkconfig`
@@ -70,13 +67,13 @@ List all the available templates
 Create default configuration file ~.config/lxc/default.conf
 
 ``
-lxc.mount.entry = /data  data  none bind,create=dir 0 0
-lxc.network.type = veth
-lxc.network.link = lxcbr0
-lxc.network.flags = up
-lxc.network.hwaddr = 00:16:3e:xx:xx:xx
-lxc.id_map = u 0 100000 65536
-lxc.id_map = g 0 100000 65536
+    lxc.mount.entry = /data  data  none bind,create=dir 0 0
+    lxc.network.type = veth
+    lxc.network.link = lxcbr0
+    lxc.network.flags = up
+    lxc.network.hwaddr = 00:16:3e:xx:xx:xx
+    lxc.id_map = u 0 100000 65536
+    lxc.id_map = g 0 100000 65536
 lxc.start.auto = 0
 ``
 
