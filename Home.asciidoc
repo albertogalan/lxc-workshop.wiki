@@ -5,6 +5,7 @@ http://linuxcontainers.org
 
 [Video Introduction to containers](https://sysadmincasts.com/episodes/24-introduction-to-containers-on-linux-using-lxc)
 
+
 LXC is a userspace interface for the Linux kernel containment features.
 Through a powerful API and simple tools, it lets Linux users easily create and manage system or application containers
 
@@ -21,6 +22,7 @@ LXC and Dockers is a set of tools manage Containers (concept) is composed by thr
 https://en.wikipedia.org/wiki/Linux_namespaces
 https://lwn.net/Articles/531114/
 http://www.haifux.org/lectures/299/netLec7.pdf
+http://rhelblog.redhat.com/2015/07/29/architecting-containers-part-1-user-space-vs-kernel-space/
 
 Lightweight process virtualization and Isolation of a collection of processes
 Resources than can virtualiezed
@@ -66,7 +68,7 @@ List all the available templates
 
 Create default configuration file ~.config/lxc/default.conf
 
-``
+
     lxc.mount.entry = /data  data  none bind,create=dir 0 0
     lxc.network.type = veth
     lxc.network.link = lxcbr0
@@ -74,8 +76,7 @@ Create default configuration file ~.config/lxc/default.conf
     lxc.network.hwaddr = 00:16:3e:xx:xx:xx
     lxc.id_map = u 0 100000 65536
     lxc.id_map = g 0 100000 65536
-lxc.start.auto = 0
-``
+    lxc.start.auto = 0
 
 #### UID Mappings
 u user
@@ -88,83 +89,70 @@ g group
 lxc.ephemeral
 
 #### NETWORK
-``
-lxc.network.type = veth
-lxc.network.flags = up
-lxc.network.link = lxcbr0
-lxc.network.ipv4 = 10.3.0.24
-lxc.network.ipv4.gateway = auto
-``
+    lxc.network.type = veth
+    lxc.network.flags = up
+    lxc.network.link = lxcbr0
+    lxc.network.ipv4 = 10.3.0.24
+    lxc.network.ipv4.gateway = auto
+
 
 #### INCLUDE
-``
-lxc.include = /usr/share/lxc/config/ubuntu.common.conf
-lxc.include = /usr/share/lxc/config/basic.conf
-``
+    lxc.include = /usr/share/lxc/config/ubuntu.common.conf
+    lxc.include = /usr/share/lxc/config/basic.conf
+
 
 #### MOUNT FILE SYSTEM 
-`lxc.mount.entry = /data       data     none bind,create=dir 0 0`
+    lxc.mount.entry = /data       data     none bind,create=dir 0 0
 
 #### Start automatically
-`lxc.start.auto = 0`
+    lxc.start.auto = 0
 
 ##### Container Hooks // start scripts
 hooks are programs or scripts which can be execute at various times in a container
 
-``
-lxc.hook.pre-start (called before any initialization is done)
-lxc.hook.pre-mount (called after creating the mount namespace but before mounting anything)
-lxc.hook.mount (called after the mounts but before pivot_root)
-lxc.hook.autodev (identical to mount but only called if using autodev)
-lxc.hook.start (called in the container right before /sbin/init)
-lxc.hook.post-stop (run after the container has been shutdown)
-lxc.hook.clone (called when cloning a container into a new one
-``
+
+    lxc.hook.pre-start (called before any initialization is done)
+    lxc.hook.pre-mount (called after creating the mount namespace but before mounting anything)
+    lxc.hook.mount (called after the mounts but before pivot_root)
+    lxc.hook.autodev (identical to mount but only called if using autodev)
+    lxc.hook.start (called in the container right before /sbin/init)
+    lxc.hook.post-stop (run after the container has been shutdown)
+    lxc.hook.clone (called when cloning a container into a new one
 
 Create a container
-`lxc-create -t download -n base01 -- -d ubuntu -r xenial -a amd64`
+    lxc-create -t download -n base01 -- -d ubuntu -r xenial -a amd64
 
 
 #### Chroot   add user
-``sudo chroot ./.local/share/lxc/base01/rootfs
-userdel ubuntu
-adduser username
-``
+    sudo chroot ./.local/share/lxc/base01/rootfs
+    userdel ubuntu
+    adduser username
+
 if this doesnt work try this
-``
-lxc-start -n base01
-lxc-attach -n base01
-adduser username
-``
+    lxc-start -n base01
+    lxc-attach -n base01
+    adduser username
+
+
+### Next steps
+* Install sshd service
+* Copy a ssh-key
+* Test that we can enter with our user and ssh-key
+* Clone and start the container with `lxc-clone -o base01 -n u1`
+* Ping u1.lxc
+* Ssh in new container created u1 (start if not started) , 
+* Install an graphical application ie (firefox, chrome, gimp or libreoffice)
+* Install graphical minimal graphical environment with "xorg" package 
+* X11 Fordportwarding with "ssh -Y container.lxc"
+* open the program created in the container
+
+### Next steps cloning with aufs
+* stop container u1
+* create a snapshot with aufs filesystem with "lxc-clone -s aufs -o u1 -n uu1
+* start new container created
+
+### Next steps automating process through bash scripts
+* 
 
 ### Network LXC
 https://gist.github.com/maxivak/1e197ca600499ae2a0b60d8dfa207864
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
