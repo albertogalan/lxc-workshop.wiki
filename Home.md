@@ -47,14 +47,15 @@ Isolate resources usage (memory, CPU, disk I/O, network) of a collection of proc
 Check all the available commands
 `lxc- (TAB)`
 
-Configuration files
+#### See configuration files
 First is privilege containers , second is unprivilage containers
+`
     /etc/lxc/lxc.conf => ~/.config/lxc/lxc.conf  # new configuration
     /etc/lxc/default.conf => ~/.config/lxc/default.conf  # default configuration
     /var/lib/lxc => ~/.local/share/lxc  #where containers are located
     /var/lib/lxcsnaps => ~/.local/share/lxcsnaps
     /var/cache/lxc => ~/.cache/lxc
-
+`
 Container Configuration
 http://manpages.ubuntu.com/manpages/zesty/man5/lxc.container.conf.5.html
 
@@ -68,12 +69,14 @@ List all the available templates
 Create default configuration file ~.config/lxc/default.conf
 
 `
+lxc.mount.entry = /data  data  none bind,create=dir 0 0
 lxc.network.type = veth
 lxc.network.link = lxcbr0
 lxc.network.flags = up
 lxc.network.hwaddr = 00:16:3e:xx:xx:xx
 lxc.id_map = u 0 100000 65536
 lxc.id_map = g 0 100000 65536
+lxc.start.auto = 0
 `
 #### UID Mappings
 u user
@@ -92,6 +95,17 @@ lxc.network.link = lxcbr0
 lxc.network.ipv4 = 10.3.0.24
 lxc.network.ipv4.gateway = auto`
 
+#### INCLUDE
+`
+lxc.include = /usr/share/lxc/config/ubuntu.common.conf
+lxc.include = /usr/share/lxc/config/basic.conf
+`
+#### MOUNT FILE SYSTEM 
+lxc.mount.entry = /data       data     none bind,create=dir 0 0
+
+#### start automatically
+lxc.start.auto = 0
+
 ##### Container Hooks // start scripts
 hooks are programs or scripts which can be execute at various times in a container
 
@@ -105,11 +119,29 @@ lxc.hook.post-stop (run after the container has been shutdown)
 lxc.hook.clone (called when cloning a container into a new one
 `
 
-
 Create a container
-`lxc-create -t download -n p1 -- -d ubuntu -r xenial -a amd64`
+`lxc-create -t download -n base01 -- -d ubuntu -r xenial -a amd64`
 
-Check the root of the container
+
+#### Chroot   add user
+`sudo chroot ./.local/share/lxc/base01/rootfs
+userdel ubuntu
+adduser username
+`
+if this doesnt work try this
+`
+lxc-start -n base01
+lxc-attach -n base01
+adduser username
+`
+
+
+
+
+
+
+
+
 
 
 
