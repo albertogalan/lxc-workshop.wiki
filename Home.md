@@ -44,26 +44,78 @@ Isolate resources usage (memory, CPU, disk I/O, network) of a collection of proc
 
 `sudo apt install lxc`
 
-check all the available commands
-
+Check all the available commands
 `lxc- (TAB)`
 
-`
-lxc-attach           lxc-create           lxc-snapshot
-lxc-autostart        lxc-destroy          lxc-start
-lxc-cgroup           lxc-device           lxc-start-ephemeral
-lxc-checkconfig      lxc-execute          lxc-stop
-lxc-checkpoint       lxc-freeze           lxc-top
-lxc-clone            lxc-info             lxc-unfreeze
-lxc-config           lxc-ls               lxc-unshare
-lxc-console          lxc-monitor          lxc-usernsexec
-lxc-copy             lxc-net              lxc-wait
+Configuration files
+First is privilege containers , second is unprivilage containers
+    /etc/lxc/lxc.conf => ~/.config/lxc/lxc.conf  # new configuration
+    /etc/lxc/default.conf => ~/.config/lxc/default.conf  # default configuration
+    /var/lib/lxc => ~/.local/share/lxc  #where containers are located
+    /var/lib/lxcsnaps => ~/.local/share/lxcsnaps
+    /var/cache/lxc => ~/.cache/lxc
 
-`
+Container Configuration
+http://manpages.ubuntu.com/manpages/zesty/man5/lxc.container.conf.5.html
+
 
 List if current installation is correctly done
-
 `lxc-checkconfig`
+
+List all the available templates
+`ls /usr/share/lxc/templates/`
+
+Create default configuration file ~.config/lxc/default.conf
+
+`
+lxc.network.type = veth
+lxc.network.link = lxcbr0
+lxc.network.flags = up
+lxc.network.hwaddr = 00:16:3e:xx:xx:xx
+lxc.id_map = u 0 100000 65536
+lxc.id_map = g 0 100000 65536
+`
+#### UID Mappings
+u user
+g group
+0 the first userid as seen in the user namespace on the container
+100000 the translation in the host
+65536 range of users
+
+#### options to have in the container
+lxc.ephemeral
+
+#### NETWORK
+`lxc.network.type = veth
+lxc.network.flags = up
+lxc.network.link = lxcbr0
+lxc.network.ipv4 = 10.3.0.24
+lxc.network.ipv4.gateway = auto`
+
+##### Container Hooks // start scripts
+hooks are programs or scripts which can be execute at various times in a container
+
+`
+lxc.hook.pre-start (called before any initialization is done)
+lxc.hook.pre-mount (called after creating the mount namespace but before mounting anything)
+lxc.hook.mount (called after the mounts but before pivot_root)
+lxc.hook.autodev (identical to mount but only called if using autodev)
+lxc.hook.start (called in the container right before /sbin/init)
+lxc.hook.post-stop (run after the container has been shutdown)
+lxc.hook.clone (called when cloning a container into a new one
+`
+
+
+Create a container
+`lxc-create -t download -n p1 -- -d ubuntu -r xenial -a amd64`
+
+Check the root of the container
+
+
+
+### Network LXC
+https://gist.github.com/maxivak/1e197ca600499ae2a0b60d8dfa207864
+
 
 
 
