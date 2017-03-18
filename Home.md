@@ -18,7 +18,7 @@ LXC and Dockers is a set of tools manage Containers (concept) is composed by thr
 * chroot
 
 
-### Namespaces
+#### Namespaces
 https://en.wikipedia.org/wiki/Linux_namespaces
 https://lwn.net/Articles/531114/
 http://www.haifux.org/lectures/299/netLec7.pdf
@@ -32,7 +32,6 @@ Resources than can virtualiezed
 * uts ==> hostname
 * user ==> UIDs
 
-
 #### Cgroups
 Isolate resources usage (memory, CPU, disk I/O, network) of a collection of processes
 
@@ -41,9 +40,30 @@ Isolate resources usage (memory, CPU, disk I/O, network) of a collection of proc
 
 ## Exercise
 
-Install LXC in ubuntu Xenial
+#### Install LXC in ubuntu Xenial
 
 `sudo apt install lxc`
+
+check all the available commands
+
+`lxc- (TAB)`
+
+`
+lxc-attach           lxc-create           lxc-snapshot
+lxc-autostart        lxc-destroy          lxc-start
+lxc-cgroup           lxc-device           lxc-start-ephemeral
+lxc-checkconfig      lxc-execute          lxc-stop
+lxc-checkpoint       lxc-freeze           lxc-top
+lxc-clone            lxc-info             lxc-unfreeze
+lxc-config           lxc-ls               lxc-unshare
+lxc-console          lxc-monitor          lxc-usernsexec
+lxc-copy             lxc-net              lxc-wait
+
+`
+
+List if current installation is correctly done
+
+`lxc-checkconfig`
 
 
 
