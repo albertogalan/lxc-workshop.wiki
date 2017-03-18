@@ -32,8 +32,21 @@ Resources than can virtualiezed
 
 ### Cgroups
 Isolate resources usage (memory, CPU, disk I/O, network) of a collection of processes
+[Video Cgroups](https://sysadmincasts.com/episodes/14-introduction-to-linux-control-groups-cgroups)
+[LXC with Cgroups configuration, limiting the resources](http://foaa.de/old-blog/2010/05/lxc-on-debian-squeeze/trackback/index.html)
+
 
 ### Chroot
+https://en.wikipedia.org/wiki/Chroot
+
+
+
+## Additional information of virtualization tools 
+Difference between docker and lxc
+http://unix.stackexchange.com/questions/254956/what-is-the-difference-between-docker-lxd-and-lxc/
+
+## LXC Tutorials
+https://stgraber.org/2013/12/20/lxc-1-0-blog-post-series/
 
 
 ## Exercise
