@@ -1,20 +1,14 @@
 # Welcome to the lxc-workshop !
 
 ### Information 
-http://linuxcontainers.org
-
-ssss
-
-(https://www.socallinuxexpo.org/sites/default/files/presentations/Jerome-Scale11x%20LXC%20Talk.pdf)[Power Point introduction containers]
-https://sysadmincasts.com/episodes/24-introduction-to-containers-on-linux-using-lxc[Video Introduction to containers]
-
+* http://linuxcontainers.org
+* [Power Point introduction containers](https://www.socallinuxexpo.org/sites/default/files/presentations/Jerome-Scale11x%20LXC%20Talk.pdf)
+* [Video Introduction to containers](https://sysadmincasts.com/episodes/24-introduction-to-containers-on-linux-using-lxc)
 
 LXC is a userspace interface for the Linux kernel containment features.
 Through a powerful API and simple tools, it lets Linux users easily create and manage system or application containers
 
-
 # Containers // OS level virtualization
-[Video Introduction](https://sysadmincasts.com/episodes/24-introduction-to-containers-on-linux-using-lxc)
 
 LXC and Dockers is a set of tools manage Containers (concept) is composed by three elements
 * namespaces
@@ -22,10 +16,10 @@ LXC and Dockers is a set of tools manage Containers (concept) is composed by thr
 * chroot
 
 ### Namespaces
-https://en.wikipedia.org/wiki/Linux_namespaces
-https://lwn.net/Articles/531114/
-http://www.haifux.org/lectures/299/netLec7.pdf
-http://rhelblog.redhat.com/2015/07/29/architecting-containers-part-1-user-space-vs-kernel-space/
+* https://en.wikipedia.org/wiki/Linux_namespaces
+* https://lwn.net/Articles/531114/
+* http://www.haifux.org/lectures/299/netLec7.pdf
+* http://rhelblog.redhat.com/2015/07/29/architecting-containers-part-1-user-space-vs-kernel-space/
 
 Lightweight process virtualization and Isolation of a collection of processes
 Resources than can virtualiezed
@@ -61,16 +55,15 @@ First is privilege containers , second is unprivilage containers
     /var/cache/lxc  ~/.cache/lxc
 
 Container Configuration
-http://manpages.ubuntu.com/manpages/zesty/man5/lxc.container.conf.5.html
+    http://manpages.ubuntu.com/manpages/zesty/man5/lxc.container.conf.5.html
 
 List if current installation is correctly done
-`lxc-checkconfig`
+    `lxc-checkconfig`
 
 List all the available templates
-`ls /usr/share/lxc/templates/`
+    `ls /usr/share/lxc/templates/`
 
 Create default configuration file ~.config/lxc/default.conf
-
 
     lxc.mount.entry = /data  data  none bind,create=dir 0 0
     lxc.network.type = veth
@@ -81,15 +74,10 @@ Create default configuration file ~.config/lxc/default.conf
     lxc.id_map = g 0 100000 65536
     lxc.start.auto = 0
 
-#### UID Mappings
-u user
-g group
-0 the first userid as seen in the user namespace on the container
-100000 the translation in the host
-65536 range of users
 
-#### options to have in the container
-lxc.ephemeral
+#### MOUNT FILE SYSTEM 
+    lxc.mount.entry = /data       data     none bind,create=dir 0 0
+    We can create mount point from the host to the container similar as /etc/fstab
 
 #### NETWORK
     lxc.network.type = veth
@@ -97,23 +85,32 @@ lxc.ephemeral
     lxc.network.link = lxcbr0
     lxc.network.ipv4 = 10.3.0.24
     lxc.network.ipv4.gateway = auto
+    We can create a static ip or dynamic one, in this case is a static one.
 
+####  UID Mappings
+    lxc.id_map   
+    u user
+    g group
+    0 the first userid as seen in the user namespace on the container
+    100000 the translation in the host
+    65536 range of users
+    UID Mapping is used to "translate the userid in the container to the userid in the host"
+
+#### options to have in the container
+    lxc.ephemeral
+    ephmeral properties when a container is shutdown automatically is eliminated.
 
 #### INCLUDE
     lxc.include = /usr/share/lxc/config/ubuntu.common.conf
     lxc.include = /usr/share/lxc/config/basic.conf
-
-
-#### MOUNT FILE SYSTEM 
-    lxc.mount.entry = /data       data     none bind,create=dir 0 0
+    we also can include other configuration from other files
 
 #### Start automatically
-    lxc.start.auto = 0
+    lxc.start.auto = 1
+    when host boot automatically start
 
 ##### Container Hooks // start scripts
 hooks are programs or scripts which can be execute at various times in a container
-
-
     lxc.hook.pre-start (called before any initialization is done)
     lxc.hook.pre-mount (called after creating the mount namespace but before mounting anything)
     lxc.hook.mount (called after the mounts but before pivot_root)
@@ -122,9 +119,10 @@ hooks are programs or scripts which can be execute at various times in a contain
     lxc.hook.post-stop (run after the container has been shutdown)
     lxc.hook.clone (called when cloning a container into a new one
 
+## Continue with exercise
+
 Create a container
     lxc-create -t download -n base01 -- -d ubuntu -r xenial -a amd64
-
 
 #### Chroot   add user
     sudo chroot ./.local/share/lxc/base01/rootfs
@@ -135,7 +133,6 @@ if this doesnt work try this
     lxc-start -n base01
     lxc-attach -n base01
     adduser username
-
 
 ### Next steps
 * Install sshd service
