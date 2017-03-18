@@ -18,7 +18,7 @@ LXC and Dockers is a set of tools manage Containers (concept) is composed by thr
 * chroot
 
 
-#### Namespaces
+### Namespaces
 https://en.wikipedia.org/wiki/Linux_namespaces
 https://lwn.net/Articles/531114/
 http://www.haifux.org/lectures/299/netLec7.pdf
@@ -32,10 +32,10 @@ Resources than can virtualiezed
 * uts ==> hostname
 * user ==> UIDs
 
-#### Cgroups
+### Cgroups
 Isolate resources usage (memory, CPU, disk I/O, network) of a collection of processes
 
-#### Chroot
+### Chroot
 
 
 ## Exercise
