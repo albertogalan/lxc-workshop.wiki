@@ -1,9 +1,12 @@
 # Welcome to the lxc-workshop !
 
-### information 
+### Information 
 http://linuxcontainers.org
 
-[Video Introduction to containers](https://sysadmincasts.com/episodes/24-introduction-to-containers-on-linux-using-lxc)
+ssss
+
+(https://www.socallinuxexpo.org/sites/default/files/presentations/Jerome-Scale11x%20LXC%20Talk.pdf)[Power Point introduction containers]
+https://sysadmincasts.com/episodes/24-introduction-to-containers-on-linux-using-lxc[Video Introduction to containers]
 
 
 LXC is a userspace interface for the Linux kernel containment features.
