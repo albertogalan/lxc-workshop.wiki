@@ -32,13 +32,12 @@ Resources than can virtualiezed
 
 ### Cgroups
 Isolate resources usage (memory, CPU, disk I/O, network) of a collection of processes
-[Video Cgroups](https://sysadmincasts.com/episodes/14-introduction-to-linux-control-groups-cgroups)
-[LXC with Cgroups configuration, limiting the resources](http://foaa.de/old-blog/2010/05/lxc-on-debian-squeeze/trackback/index.html)
-
+* https://en.wikipedia.org/wiki/Cgroups
+* [Video Cgroups](https://sysadmincasts.com/episodes/14-introduction-to-linux-control-groups-cgroups)
+* [LXC with Cgroups configuration, limiting the resources](http://foaa.de/old-blog/2010/05/lxc-on-debian-squeeze/trackback/index.html)
 
 ### Chroot
 https://en.wikipedia.org/wiki/Chroot
-
 
 
 ## Additional information of virtualization tools 
