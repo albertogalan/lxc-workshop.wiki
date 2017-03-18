@@ -49,13 +49,14 @@ Check all the available commands
 
 #### See configuration files
 First is privilege containers , second is unprivilage containers
-`````
-    /etc/lxc/lxc.conf => ~/.config/lxc/lxc.conf  # new configuration
-    /etc/lxc/default.conf => ~/.config/lxc/default.conf  # default configuration
-    /var/lib/lxc => ~/.local/share/lxc  #where containers are located
-    /var/lib/lxcsnaps => ~/.local/share/lxcsnaps
-    /var/cache/lxc => ~/.cache/lxc
-`````
+``
+/etc/lxc/lxc.conf => ~/.config/lxc/lxc.conf  # new configuration
+/etc/lxc/default.conf => ~/.config/lxc/default.conf  # default configuration
+/var/lib/lxc => ~/.local/share/lxc  #where containers are located
+/var/lib/lxcsnaps => ~/.local/share/lxcsnaps
+/var/cache/lxc => ~/.cache/lxc
+``
+
 Container Configuration
 http://manpages.ubuntu.com/manpages/zesty/man5/lxc.container.conf.5.html
 
@@ -68,7 +69,7 @@ List all the available templates
 
 Create default configuration file ~.config/lxc/default.conf
 
-```
+``
 lxc.mount.entry = /data  data  none bind,create=dir 0 0
 lxc.network.type = veth
 lxc.network.link = lxcbr0
@@ -77,7 +78,7 @@ lxc.network.hwaddr = 00:16:3e:xx:xx:xx
 lxc.id_map = u 0 100000 65536
 lxc.id_map = g 0 100000 65536
 lxc.start.auto = 0
-```
+``
 
 #### UID Mappings
 u user
@@ -99,20 +100,21 @@ lxc.network.ipv4.gateway = auto
 ``
 
 #### INCLUDE
-`
+``
 lxc.include = /usr/share/lxc/config/ubuntu.common.conf
 lxc.include = /usr/share/lxc/config/basic.conf
-`
-#### MOUNT FILE SYSTEM 
-lxc.mount.entry = /data       data     none bind,create=dir 0 0
+``
 
-#### start automatically
-lxc.start.auto = 0
+#### MOUNT FILE SYSTEM 
+`lxc.mount.entry = /data       data     none bind,create=dir 0 0`
+
+#### Start automatically
+`lxc.start.auto = 0`
 
 ##### Container Hooks // start scripts
 hooks are programs or scripts which can be execute at various times in a container
 
-`
+``
 lxc.hook.pre-start (called before any initialization is done)
 lxc.hook.pre-mount (called after creating the mount namespace but before mounting anything)
 lxc.hook.mount (called after the mounts but before pivot_root)
@@ -120,33 +122,23 @@ lxc.hook.autodev (identical to mount but only called if using autodev)
 lxc.hook.start (called in the container right before /sbin/init)
 lxc.hook.post-stop (run after the container has been shutdown)
 lxc.hook.clone (called when cloning a container into a new one
-`
+``
 
 Create a container
 `lxc-create -t download -n base01 -- -d ubuntu -r xenial -a amd64`
 
 
 #### Chroot   add user
-`sudo chroot ./.local/share/lxc/base01/rootfs
+``sudo chroot ./.local/share/lxc/base01/rootfs
 userdel ubuntu
 adduser username
-`
+``
 if this doesnt work try this
-`
+``
 lxc-start -n base01
 lxc-attach -n base01
 adduser username
-`
-
-
-
-
-
-
-
-
-
-
+``
 
 ### Network LXC
 https://gist.github.com/maxivak/1e197ca600499ae2a0b60d8dfa207864
