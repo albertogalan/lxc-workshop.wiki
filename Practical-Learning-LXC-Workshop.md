@@ -58,7 +58,7 @@ Check all the available commands
 `lxc- (TAB)`
 
 #### See configuration files
-First is privilege containers , second is unprivilage containers
+First is privilege containers , second is unprivilege containers
 
     /etc/lxc/lxc.conf ~/.config/lxc/lxc.conf new configuration
     /etc/lxc/default.conf  ~/.config/lxc/default.conf  # default configuration
